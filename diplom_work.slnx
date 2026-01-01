@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="diplom_work/diplom_work.vcxproj" />
+  <Project Path="diplom_work/diplom_work.vcxproj" Id="fb90be65-9652-4060-9089-8182fb88d270" />
 </Solution>
