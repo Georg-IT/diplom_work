@@ -127,7 +127,17 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Data_storage.cpp" />
+    <ClCompile Include="Dijkstra_method.cpp" />
+    <ClCompile Include="First.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Random_generation_data.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Data_storage.h" />
+    <ClInclude Include="Dijkstra_method.h" />
+    <ClInclude Include="First.h" />
+    <ClInclude Include="Random_generation_data.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
