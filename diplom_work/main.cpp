@@ -7,7 +7,7 @@ int main()
 	std::setlocale(LC_ALL, "ru");
 	if (Random_generation_data())
 	{
-		cout << "Äàííûå ñîçäàíû è çàïèñàíû" << endl;
+		cout << "Data generated correctly" << endl;
 		First();
 	}
 	else

@@ -42,7 +42,7 @@ string Dijkstra_method(Data_storage &D_S)
     stringstream result;
     if (startIdx == -1 || endIdx == -1) 
     {
-        return "Начальная (0,0,0) или конечная (5,5,5) вершина не найдена в массиве!";
+        return "The initial (0,0,0) or final (5,5,5) vertex is not found in the array!";
     }
     const int n = vertices.size();  
     vector<array<float, 3>> vertexCriteria(n);
@@ -58,7 +58,7 @@ string Dijkstra_method(Data_storage &D_S)
         }
     }
     {
-        cout << "\nМетод 1: Среднее арифметическое критериев\n" << endl;
+        cout << "\nMethod 1: Average of the criteria\n" << endl;
         vector<double> dist(n, numeric_limits<double>::max());
         vector<int> prev(n, -1);
         vector<bool> visited(n, false);
@@ -74,7 +74,7 @@ string Dijkstra_method(Data_storage &D_S)
             visited[u] = true;
             if (u == endIdx) 
             {
-                cout << "Длина пути: " << current.distance << endl;
+                cout << "path length: " << current.distance << endl;
                 for (size_t i = 0; i < current.path.size(); i++) 
                 {
                     int idx = current.path[i];
@@ -111,8 +111,8 @@ string Dijkstra_method(Data_storage &D_S)
         }
         if (dist[endIdx] == numeric_limits<double>::max()) 
         {
-            cout << "Путь не найден методом 1!" << endl;
-            return "Путь от (0,0,0) до (5,5,5) не найден!";
+            cout << "The path is not found using method 1!" << endl;
+            return "No path from (0,0,0) to (5,5,5) was found!";
         }
     }
     return result.str();
