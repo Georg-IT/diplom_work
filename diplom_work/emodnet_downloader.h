@@ -15,9 +15,11 @@
 #include <ctime>
 #include <functional>
 #include <curl/curl.h>
+#include <QtCore/QObject>
 
-class EMODnetDownloader
+class EMODnetDownloader : public QObject
 {
+    Q_OBJECT
 public:
     EMODnetDownloader();
     explicit EMODnetDownloader(const std::string& bbox);
@@ -105,7 +107,8 @@ public:
     static bool ParseBoundingBox(const std::string& bbox,
         double& min_lon, double& min_lat,
         double& max_lon, double& max_lat);
-
+signals:
+    void progress(int percent, const QString& status);
 private:
     bool DownloadWithCURL(const std::string& url, const std::string& output_file);
     std::string BuildERDDAPURL(const std::string& dataset_id,
@@ -140,4 +143,4 @@ private:
     std::map<std::string, DatasetInfo> available_datasets_;
 };
 
-#endif 
+#endif

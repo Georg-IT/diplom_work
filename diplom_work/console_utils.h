@@ -14,7 +14,7 @@ public:
     static bool GetYesNoInput(const std::string& prompt);
     static std::string FormatFileSize(uintmax_t bytes);
     static std::string GetCurrentDateTime();
-
+    static double GetDoubleInput(const std::string& prompt, double min, double max);
 }; 
 
 #endif 

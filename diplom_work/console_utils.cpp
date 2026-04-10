@@ -15,6 +15,7 @@
 #include <limits>
 #include <filesystem>
 
+#include <QtCore/QDebug>
 
 void ConsoleUtils::ClearScreen() {
 #ifdef _WIN32
@@ -24,21 +25,21 @@ void ConsoleUtils::ClearScreen() {
 #endif
 }
 
-void ConsoleUtils::WaitForEnter() {
-    std::cout << "\nНажмите Enter для продолжения...";
-    std::cin.clear();
-    std::cin.ignore(10000, '\n');
-    std::cin.get();
+void ConsoleUtils::WaitForEnter() 
+{
+    //std::cin.clear();
+    //std::cin.ignore(10000, '\n');
+    //std::cin.get();
 }
 
 void ConsoleUtils::PrintHeader(const std::string& title) {
-    std::cout << "========================================\n";
-    std::cout << "  " << title << "\n";
-    std::cout << "========================================\n";
+    qDebug() << QString::fromStdString("========================================");
+    qDebug() << "  " << title;
+    qDebug() << QString::fromStdString("========================================");
 }
 
 void ConsoleUtils::PrintSeparator() {
-    std::cout << "----------------------------------------\n";
+    qDebug() << QString::fromStdString("----------------------------------------");
 }
 
 int ConsoleUtils::GetIntegerInput(const std::string& prompt, int min, int max) 
@@ -46,16 +47,16 @@ int ConsoleUtils::GetIntegerInput(const std::string& prompt, int min, int max)
     int value;
     while (true) 
     {
-        std::cout << prompt << " [" << min << "-" << max << "]: ";
+        qDebug() << prompt << " [" << min << "-" << max << "]: ";
         std::cin >> value;
         if (std::cin.fail()) 
         {
             std::cin.clear();
             std::cin.ignore(10000, '\n');
-            std::cout << "Ошибка ввода. Введите целое число.\n";
+            qDebug() << "Ошибка ввода. Введите целое число.\n";
         }
         else if (value < min || value > max) {
-            std::cout << "Значение должно быть от " << min << " до " << max << ".\n";
+            qDebug() << "Значение должно быть от " << min << " до " << max << ".\n";
         }
         else {
             std::cin.ignore(10000, '\n');
@@ -67,7 +68,7 @@ int ConsoleUtils::GetIntegerInput(const std::string& prompt, int min, int max)
 std::string ConsoleUtils::GetStringInput(const std::string& prompt) 
 {
     std::string value;
-    std::cout << prompt << ": ";
+    qDebug() << prompt << ": ";
     std::getline(std::cin, value);
     return value;
 }
@@ -77,7 +78,7 @@ bool ConsoleUtils::GetYesNoInput(const std::string& prompt)
     std::string value;
     while (true) 
     {
-        std::cout << prompt << " [y/n]: ";
+        qDebug() << prompt << " [y/n]: ";
         std::getline(std::cin, value);
         if (value == "y" || value == "Y" || value == "д" || value == "Д") 
         {
@@ -89,7 +90,7 @@ bool ConsoleUtils::GetYesNoInput(const std::string& prompt)
         }
         else 
         {
-            std::cout << "Введите 'y' или 'n'.\n";
+            qDebug() << "Введите 'y' или 'n'.\n";
         }
     }
 }
@@ -126,4 +127,28 @@ std::string ConsoleUtils::GetCurrentDateTime()
     std::stringstream ss;
     ss << std::put_time(std::localtime(&in_time_t), "%Y-%m-%d %H:%M:%S");
     return ss.str();
+}
+double ConsoleUtils::GetDoubleInput(const std::string& prompt, double min, double max)
+{
+    double value;
+    while (true)
+    {
+        qDebug() << prompt << " [" << min << "-" << max << "]: ";
+        std::cin >> value;
+        if (std::cin.fail())
+        {
+            std::cin.clear();
+            std::cin.ignore(10000, '\n');
+            qDebug() << "Ошибка ввода. Введите число.\n";
+        }
+        else if (value < min || value > max)
+        {
+            qDebug() << "Значение должно быть от " << min << " до " << max << ".\n";
+        }
+        else
+        {
+            std::cin.ignore(10000, '\n');
+            return value;
+        }
+    }
 }
